@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="musica" loop>
+    <source src="musica/propongo.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="contenido">
+    <p>Hola amor…</p>
+    <p>Tengo algo muy especial que decirte 💛</p>
+    <div class="botones">
+    <button class="next" onclick="iniciar()">Comenzar</button>
+</div>
+
+</div>
+
+<script src="hearts.js"></script>
+
+<script>
+const partes = [
+    ["No solo eres mi novia,", "eres mi razón de ser."],
+    ["Te amo en cada respirar,", "en cada parpadeo estás presente."],
+    ["Te encuentro sobre todo en la naturaleza:", "como en la belleza de una flor,"],
+    ["en el cantar de los pájaros,", "en el sonido del mar,"],
+    ["en el sol abrazador,", "y en la lluvia que empapa mi alma."],
+    ["Por eso hoy,", "con todo mi corazón,"],
+    ["te doy gracias por existir,", "por ser parte de mi vida,"],
+    ["y por ir construyendo, poco a poco,", "una sola vida juntos."],
+    ["Desde muy jóvenes nos conocimos,", "y desde ese momento empecé a vivir de verdad."],
+    ["Contigo quiero cerrar el ciclo de mi vida,", ""],
+    ["por eso y muchas cosas mas,", "quiero preguntarte algo muy especial…"],
+    ["Melissa H.,", "¿te gustaría ser mi Valentín? ❤️"]
+];
+
+
+let i = 0;
+const audio = document.getElementById("musica");
+const contenedor = document.getElementById("contenido");
+
+function iniciar() {
+    audio.play();
+    mostrar();
+}
+
+function mostrar() {
+    contenedor.innerHTML = `
+        <p>${partes[i][0]}</p>
+        <p>${partes[i][1]}</p>
+
+        <div class="botones">
+            ${
+                i < partes.length - 1
+                ? `<button class="next" onclick="siguiente()">Siguiente</button>`
+                : `<button class="yes" onclick="final()">Sí 💖</button>`
+            }
+        </div>
+    `;
+}
+
+
+function siguiente() {
+    i++;
+    mostrar();
+}
+
+function final() {
+    contenedor.innerHTML = `
+        <p>💘 Cupón canjeado 💘</p>
+        <p>Válido para ser mi Valentín</p>
+        <p>✨ un año más ✨</p>
+
+        <div class="botones">
+            <p>Te amo ❤️</p>
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>
